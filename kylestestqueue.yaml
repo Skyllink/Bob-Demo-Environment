@@ -1,0 +1,10 @@
+apiVersion: mq.ibm.com/v1beta1
+kind: Queue
+metadata:
+  name: kylestestqueue
+  namespace: mqacetest1
+spec:
+  queueName: KYLESTESTQUEUE
+  queueManagerName: qmtest1
+
+# Made with Bob

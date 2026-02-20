@@ -1,0 +1,54 @@
+apiVersion: mq.ibm.com/v1beta1
+kind: QueueManager
+metadata:
+  name: qmtest1
+  namespace: mqacetest1
+spec:
+  license:
+    accept: true
+    license: L-EHXT-MQCRN9
+    use: Development
+  queueManager:
+    name: QMTEST1
+    storage:
+      queueManager:
+        type: persistent-claim
+        size: 2Gi
+      persistedData:
+        enabled: true
+        type: persistent-claim
+        size: 2Gi
+      recoveryLogs:
+        enabled: true
+        type: persistent-claim
+        size: 2Gi
+    availability:
+      type: NativeHA
+    resources:
+      limits:
+        cpu: 500m
+        memory: 1Gi
+      requests:
+        cpu: 250m
+        memory: 512Mi
+  version: 9.4.0.0-r1
+  web:
+    enabled: true
+  pki:
+    keys:
+      - name: default
+        secret:
+          secretName: qmtest1-tls-secret
+          items:
+            - tls.key
+            - tls.crt
+    trust:
+      - name: default
+        secret:
+          secretName: qmtest1-tls-secret
+          items:
+            - ca.crt
+  securityContext:
+    initVolumeAsRoot: false
+
+# Made with Bob
